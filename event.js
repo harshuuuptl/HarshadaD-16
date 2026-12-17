@@ -1,0 +1,30 @@
+let currentIndex = 0;
+const images = document.querySelectorAll('.carousel-image');
+
+function showSlide(index) {
+    images.forEach((images, i) => {
+        images.classList.remove('active');
+        if(i === index) {
+            images.classList.add('active');
+        }
+     });
+}
+
+function nextSlide() {
+    currentIndex = (currentIndex + 1) % images.length;
+    showSlide(currentIndex);
+}
+
+function prevSlide() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showSlide(currentIndex);
+}
+ 
+document.querySelector('.next').addEventListener('click', nextSlide);
+document.querySelector('.prev').addEventListener('click', prevSlide);
+
+function showMsg ()
+{
+
+}
+showMsg();
